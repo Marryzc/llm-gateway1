@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}仪表盘 - LLM Gateway{% endblock %}
+
+{% block content %}
+<div x-data="dashboardApp()" x-init="init()">
+    <h1 class="text-2xl font-bold text-gray-900 mb-6">Token 仪表盘</h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div class="bg-white rounded-lg shadow p-6">
+            <p class="text-sm text-gray-500">今日总 Token</p>
+            <p class="text-3xl font-bold text-indigo-600" x-text="summary.today_total_tokens.toLocaleString()">0</p>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6">
+            <p class="text-sm text-gray-500">今日请求数</p>
+            <p class="text-3xl font-bold text-green-600" x-text="summary.today_request_count">0</p>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6">
+            <p class="text-sm text-gray-500">今日错误率</p>
+            <p class="text-3xl font-bold text-red-600" x-text="(summary.today_error_rate * 100).toFixed(1) + '%'">0%</p>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        <div class="bg-white rounded-lg shadow p-6">
+            <h2 class="text-lg font-semibold mb-4">近 24 小时 Token 趋势</h2>
+            <canvas id="hourlyChart" height="200"></canvas>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6">
+            <h2 class="text-lg font-semibold mb-4">按连接分布</h2>
+            <canvas id="connectionChart" height="200"></canvas>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow p-6">
+        <h2 class="text-lg font-semibold mb-4">最近请求</h2>
+        <div id="recent-logs" class="space-y-2 text-sm text-gray-600">
+            <p>等待实时数据...</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/dashboard.js"></script>
+{% endblock %}

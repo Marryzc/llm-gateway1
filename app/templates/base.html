@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}LLM Gateway{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/htmx.org@2.0.0"></script>
+    <link rel="stylesheet" href="/static/css/app.css">
+    {% block head %}{% endblock %}
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <nav class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex space-x-8">
+                    <a href="/dashboard" class="inline-flex items-center px-1 pt-1 text-sm font-medium text-gray-900">LLM Gateway</a>
+                    <a href="/dashboard" class="inline-flex items-center px-1 pt-1 text-sm text-gray-500 hover:text-gray-900">仪表盘</a>
+                    <a href="/connections" class="inline-flex items-center px-1 pt-1 text-sm text-gray-500 hover:text-gray-900">连接管理</a>
+                    <a href="/playground" class="inline-flex items-center px-1 pt-1 text-sm text-gray-500 hover:text-gray-900">Playground</a>
+                    <a href="/usage" class="inline-flex items-center px-1 pt-1 text-sm text-gray-500 hover:text-gray-900">用量明细</a>
+                    <a href="/settings/keys" class="inline-flex items-center px-1 pt-1 text-sm text-gray-500 hover:text-gray-900">API Key</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="/docs" class="text-sm text-gray-500 hover:text-gray-900">API 文档</a>
+                    <a href="/login" class="text-sm text-gray-500 hover:text-gray-900">登录</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <main class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+        {% block content %}{% endblock %}
+    </main>
+    <script src="/static/js/app.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

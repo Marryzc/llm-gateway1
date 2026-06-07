@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}连接管理 - LLM Gateway{% endblock %}
+
+{% block content %}
+<div x-data="connectionsApp()" x-init="loadConnections()">
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold text-gray-900">连接管理</h1>
+        <a href="/connections/new" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700">新建连接</a>
+    </div>
+
+    <div class="bg-white rounded-lg shadow overflow-hidden">
+        <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-50">
+                <tr>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">名称</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Provider</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">模型数</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">状态</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">今日 Token</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">操作</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200">
+                <template x-for="conn in connections" :key="conn.id">
+                    <tr>
+                        <td class="px-6 py-4 text-sm" x-text="conn.name"></td>
+                        <td class="px-6 py-4 text-sm" x-text="conn.provider"></td>
+                        <td class="px-6 py-4 text-sm" x-text="conn.models.length"></td>
+                        <td class="px-6 py-4 text-sm">
+                            <span :class="conn.is_enabled ? 'text-green-600' : 'text-gray-400'"
+                                  x-text="conn.is_enabled ? '启用' : '禁用'"></span>
+                        </td>
+                        <td class="px-6 py-4 text-sm" x-text="conn.today_tokens.toLocaleString()"></td>
+                        <td class="px-6 py-4 text-sm space-x-2">
+                            <a :href="'/connections/' + conn.id" class="text-indigo-600 hover:underline">编辑</a>
+                        </td>
+                    </tr>
+                </template>
+            </tbody>
+        </table>
+        <p x-show="connections.length === 0" class="p-6 text-gray-500 text-center">暂无连接，点击「新建连接」开始</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/connections.js"></script>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}API 文档 - LLM Gateway{% endblock %}
+
+{% block content %}
+<h1 class="text-2xl font-bold text-gray-900 mb-6">API 文档</h1>
+<div class="bg-white rounded-lg shadow p-6 prose max-w-none">
+    <h2>OpenAI 兼容网关</h2>
+    <pre class="bg-gray-100 p-4 rounded-lg text-sm">POST /v1/chat/completions
+Authorization: Bearer &lt;platform_api_key&gt;
+Content-Type: application/json
+
+{
+  "model": "gpt-4o",
+  "messages": [{"role": "user", "content": "Hello"}],
+  "stream": false
+}</pre>
+
+    <h2 class="mt-6">路由规则</h2>
+    <ol class="list-decimal list-inside space-y-1">
+        <li>Header <code>X-Connection-Id</code> 指定连接</li>
+        <li>model 前缀 <code>conn_id/model_name</code></li>
+        <li>用户默认连接</li>
+        <li>按模型名匹配启用连接</li>
+    </ol>
+
+    <p class="mt-6">
+        完整 API 文档请访问 <a href="/swagger" class="text-indigo-600">Swagger UI</a>（FastAPI 自动生成）。
+    </p>
+</div>
+{% endblock %}
